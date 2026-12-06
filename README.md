@@ -128,7 +128,7 @@ A security tool that pulls in half of PyPI to check a JSON file is asking for tr
 python3 -m unittest discover -s tests -t . -v
 ```
 
-58 tests cover the JSONC reader, config discovery, every rule, and the CLI contract (exit codes, JSON and SARIF shapes). CI runs them on Linux, macOS and Windows across Python 3.8, 3.10 and 3.12.
+58 tests cover the JSONC reader, config discovery, every rule, and the CLI contract (exit codes, JSON and SARIF shapes). CI runs them on Linux, macOS and Windows across Python 3.10 and 3.12.
 
 ## Contributing
 

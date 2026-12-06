@@ -86,7 +86,7 @@ class CliTest(unittest.TestCase):
     def test_jsonc_config_is_accepted(self):
         path = os.path.join(self.tmp.name, "jsonc.json")
         with open(path, "w", encoding="utf-8") as handle:
-            handle.write('{\n  // my server\n  "mcpServers": {"ok": {"command": "%s"},},\n}\n' % sys.executable)
+            handle.write('{\n  // my server\n  "mcpServers": {"ok": {"command": %s},},\n}\n' % json.dumps(sys.executable))
         code, output = self.run_cli([path])
         self.assertEqual(code, 0, output)
 
