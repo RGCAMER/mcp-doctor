@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-doctor"
+version = "0.1.0"
+description = "Audit MCP client configs for broken servers, unpinned packages and leaked API keys."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Amer Omar", email = "amer@teamtox.com" }]
+keywords = ["mcp", "model-context-protocol", "security", "linter", "cli", "ai-agents"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+mcp-doctor = "mcp_doctor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/RGCAMER/mcp-doctor"
+Issues = "https://github.com/RGCAMER/mcp-doctor/issues"
+
+[tool.setuptools]
+packages = ["mcp_doctor"]
