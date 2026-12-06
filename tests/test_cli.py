@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -28,7 +29,7 @@ class CliTest(unittest.TestCase):
 
     def test_clean_config_exits_zero(self):
         path = write_config(
-            self.tmp.name, "clean.json", {"mcpServers": {"ok": {"command": "python3", "args": ["-m", "srv"]}}}
+            self.tmp.name, "clean.json", {"mcpServers": {"ok": {"command": sys.executable, "args": ["-m", "srv"]}}}
         )
         code, output = self.run_cli([path])
         self.assertEqual(code, 0)
@@ -85,7 +86,7 @@ class CliTest(unittest.TestCase):
     def test_jsonc_config_is_accepted(self):
         path = os.path.join(self.tmp.name, "jsonc.json")
         with open(path, "w", encoding="utf-8") as handle:
-            handle.write('{\n  // my server\n  "mcpServers": {"ok": {"command": "python3"},},\n}\n')
+            handle.write('{\n  // my server\n  "mcpServers": {"ok": {"command": "%s"},},\n}\n' % sys.executable)
         code, output = self.run_cli([path])
         self.assertEqual(code, 0, output)
 
